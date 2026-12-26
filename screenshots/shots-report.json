@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-25T14:40:41.751Z",
+  "viewport": "1600x1000",
+  "shots": [
+    {
+      "out": "01-standby.png",
+      "phase": "idle",
+      "time": 0.62,
+      "exposureEV": 0,
+      "view": "ridge",
+      "extra": "nextAuto=2.6"
+    },
+    {
+      "out": "02-stepped-leader.png",
+      "phase": "leader",
+      "time": 3.53,
+      "exposureEV": -0.04,
+      "view": "ridge"
+    },
+    {
+      "out": "03-return-stroke-1.png",
+      "phase": "return",
+      "time": 3.634,
+      "exposureEV": -0.25,
+      "view": "ridge"
+    },
+    {
+      "out": "04-return-stroke-2.png",
+      "phase": "return",
+      "time": 3.853,
+      "exposureEV": -0.53,
+      "view": "ridge"
+    },
+    {
+      "out": "05-return-stroke-3.png",
+      "phase": "return",
+      "time": 3.991,
+      "exposureEV": -0.52,
+      "view": "ridge"
+    },
+    {
+      "out": "06-afterglow.png",
+      "phase": "afterglow",
+      "time": 4.586,
+      "exposureEV": -0.61,
+      "view": "ridge"
+    },
+    {
+      "out": "07-hero-first-stroke-clean.png",
+      "phase": "return",
+      "time": 3.635,
+      "exposureEV": -0.25,
+      "view": "ridge"
+    },
+    {
+      "out": "08-idle-clean.png",
+      "phase": "idle",
+      "time": 0.8,
+      "exposureEV": 0,
+      "view": "ridge"
+    },
+    {
+      "out": "09-telephoto-leader.png",
+      "phase": "leader",
+      "time": 3.546,
+      "exposureEV": -0.05,
+      "view": "tele"
+    },
+    {
+      "out": "10-telephoto-return.png",
+      "phase": "return",
+      "time": 3.635,
+      "exposureEV": -0.25,
+      "view": "tele"
+    },
+    {
+      "out": "11-low-angle-return.png",
+      "phase": "return",
+      "time": 3.853,
+      "exposureEV": -0.53,
+      "view": "close"
+    },
+    {
+      "out": "12-near-strike.png",
+      "phase": "return",
+      "time": 23.504,
+      "exposureEV": -0.24,
+      "view": "ridge",
+      "extra": "event slot=near-right at 18.3,-26.3"
+    },
+    {
+      "out": "13-wide-1920-return.png",
+      "phase": "return",
+      "time": 3.634,
+      "exposureEV": -0.25,
+      "view": "ridge"
+    },
+    {
+      "out": "14-mobile-standby.png",
+      "phase": "idle",
+      "time": 0.62,
+      "exposureEV": 0,
+      "view": "ridge"
+    },
+    {
+      "out": "15-mobile-return.png",
+      "phase": "return",
+      "time": 3.634,
+      "exposureEV": -0.25,
+      "view": "ridge"
+    },
+    {
+      "out": "16-mobile-stepped-leader.png",
+      "phase": "leader",
+      "time": 3.522,
+      "exposureEV": -0.04,
+      "view": "ridge"
+    }
+  ],
+  "logs": []
+}

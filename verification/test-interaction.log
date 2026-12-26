@@ -1,0 +1,60 @@
+PASS frozen scenario boots to idle at t=0 
+PASS hero plan: deterministic event, 4 return strokes ΓÇö leader=0.402s firstPeak=3.620s lastPeak=4.166s
+PASS stepped leader phase: channel descending, dim light, DOM synced 
+PASS first return stroke: wavefront in flight, point light on, cloud glow, shake, DOM telemetry ΓÇö light=7902 glow=0.39 shake=0.78 branches=18
+PASS camera exposure auto-adapts after first blinding pulse ΓÇö exposure 0.97 -> 0.80, UI ΓêÆ0.5 EV
+PASS forward play: all strokes share one geometry (1 build, 3 replay pulses) ΓÇö geoId=978 builds=1 replays=2
+PASS subsequent return strokes replay the same path with pulse peaks ΓÇö strokes=4 replays=3
+PASS return-stroke wavefront travels ground -> cloud ΓÇö front 0.93 -> 0.40 -> 0.00
+PASS afterglow decays then UI returns to Standby with countdown ΓÇö T+ 00:05.7 / Σ╕ïΣ╕Çµ¼íµö╛τö╡ 04.1s
+PASS manual trigger builds a fresh channel and plays at once ΓÇö seed=1829014641 light=7903
+PASS view preset: telephoto composition ΓÇö fov=35.2 z=24.0
+PASS pointer orbit, wheel zoom and double-click reset work ΓÇö yaw -0.37, zoom 0.66
+PASS telemetry panel toggle and view buttons work 
+PASS frozen run: zero console errors, warnings or 404s 
+PASS live loop advances simulation time ΓÇö 0.68s -> 1.25s
+PASS trigger button fires an immediate manual discharge ΓÇö event=2000 slot=mid-left strokeAmp=0.90
+PASS slow motion 0.16x verified ΓÇö sim advanced 0.102s in 0.62s real
+PASS automatic scheduler fired the hero discharge (second event) ΓÇö event=0 slot=hero at t=4.34s
+PASS auto-tour toggle pauses the scheduler and clears the countdown 
+PASS auto-tour resumes with a new countdown ΓÇö next in 5.0s
+PASS procedural thunder audio enables from user click 
+PASS live view switching tele -> close moves the camera ΓÇö tele z=24.0 close z=26.0
+PASS Space key triggers a manual discharge 
+PASS keyboard shortcuts S (slow), H (panel) work 
+PASS real-time frame rate ΓÇö 49.3 fps at 1600x1000 (headless Edge, dpr=1)
+PASS window resize re-sizes canvas and HDR composer 
+PASS live run: zero console errors, warnings or 404s 
+
+{
+  "passed": 27,
+  "checks": [
+    "frozen scenario boots to idle at t=0",
+    "hero plan: deterministic event, 4 return strokes",
+    "stepped leader phase: channel descending, dim light, DOM synced",
+    "first return stroke: wavefront in flight, point light on, cloud glow, shake, DOM telemetry",
+    "camera exposure auto-adapts after first blinding pulse",
+    "forward play: all strokes share one geometry (1 build, 3 replay pulses)",
+    "subsequent return strokes replay the same path with pulse peaks",
+    "return-stroke wavefront travels ground -> cloud",
+    "afterglow decays then UI returns to Standby with countdown",
+    "manual trigger builds a fresh channel and plays at once",
+    "view preset: telephoto composition",
+    "pointer orbit, wheel zoom and double-click reset work",
+    "telemetry panel toggle and view buttons work",
+    "frozen run: zero console errors, warnings or 404s",
+    "live loop advances simulation time",
+    "trigger button fires an immediate manual discharge",
+    "slow motion 0.16x verified",
+    "automatic scheduler fired the hero discharge (second event)",
+    "auto-tour toggle pauses the scheduler and clears the countdown",
+    "auto-tour resumes with a new countdown",
+    "procedural thunder audio enables from user click",
+    "live view switching tele -> close moves the camera",
+    "Space key triggers a manual discharge",
+    "keyboard shortcuts S (slow), H (panel) work",
+    "real-time frame rate",
+    "window resize re-sizes canvas and HDR composer",
+    "live run: zero console errors, warnings or 404s"
+  ]
+}

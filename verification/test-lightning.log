@@ -1,0 +1,41 @@
+PASS midpoint displacement: bisection, endpoints, persistence
+PASS channel generator: main trunk, branches and attachment
+PASS channel variety across seeds and scales
+PASS stroke plan: several return strokes reuse one channel
+PASS pulse timeline: leader, first stroke, subsequent strokes, afterglow
+PASS pulse statistics over 60 seeded events
+PASS deterministic storm schedule and manual triggers
+
+{
+  "passed": 7,
+  "tests": [
+    {
+      "name": "midpoint displacement: bisection, endpoints, persistence",
+      "ms": 18.28
+    },
+    {
+      "name": "channel generator: main trunk, branches and attachment",
+      "ms": 39.24
+    },
+    {
+      "name": "channel variety across seeds and scales",
+      "ms": 69.76
+    },
+    {
+      "name": "stroke plan: several return strokes reuse one channel",
+      "ms": 0.48
+    },
+    {
+      "name": "pulse timeline: leader, first stroke, subsequent strokes, afterglow",
+      "ms": 6.15
+    },
+    {
+      "name": "pulse statistics over 60 seeded events",
+      "ms": 12.36
+    },
+    {
+      "name": "deterministic storm schedule and manual triggers",
+      "ms": 2.67
+    }
+  ]
+}

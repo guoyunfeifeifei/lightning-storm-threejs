@@ -1,0 +1,7 @@
+PREVIEW SMOKE TEST — production bundle served by `npm run preview` (http://127.0.0.1:4186/, Vite outDir docs/)
+Page: /?seed=20261225&freeze=1&t=0&dpr=1&ui=0 ; 1280x800 ; headless Edge / D3D11 GPU
+At hero event first peak + 0.014 s:
+  phase=return  light=7663  cloudGlow=0.40  exposureEV=-0.25  cameraShake=0.78
+  builds=1  activeGeometryId=972  mainNodes=257  branches=18  strokes=4
+Console errors / warnings / 404s: 0
+Note: full interaction suite (27/27, 49.3 fps) also passed against this preview build; see test-interaction.log.

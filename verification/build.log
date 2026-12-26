@@ -1,0 +1,34 @@
+
+> lightning-storm-threejs@1.0.0 build
+> vite build
+
+vite v8.4.6 building client environment for production...
+transforming...
+Γ£ô 39 modules transformed.
+rendering chunks...
+computing gzip size...
+docs/index.html                                                   7.11 kB Γöé gzip:   2.56 kB
+docs/assets/manrope-latin-500-normal-oWi-1Cqs.woff2              14.33 kB
+docs/assets/manrope-latin-600-normal-BjJqhYQs.woff2              14.35 kB
+docs/assets/manrope-latin-400-normal-BA2nI4O_.woff2              14.40 kB
+docs/assets/manrope-latin-700-normal-Dm28137k.woff2              14.45 kB
+docs/assets/manrope-latin-500-normal-D1DvzhCK.woff               18.43 kB
+docs/assets/manrope-latin-400-normal-Dh-rS19J.woff               18.47 kB
+docs/assets/manrope-latin-600-normal-BIPwMcit.woff               18.56 kB
+docs/assets/manrope-latin-700-normal-CFx_F9Gr.woff               18.59 kB
+docs/assets/jetbrains-mono-latin-400-normal-V6pRDFza.woff2       21.16 kB
+docs/assets/jetbrains-mono-latin-500-normal-BWZEU5yA.woff2       21.83 kB
+docs/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2   23.31 kB
+docs/assets/cormorant-garamond-latin-600-normal-Co1r35X9.woff2   23.39 kB
+docs/assets/cormorant-garamond-latin-600-italic-DCuhXWyK.woff2   23.78 kB
+docs/assets/cormorant-garamond-latin-500-italic-Y14P-dkT.woff2   23.92 kB
+docs/assets/jetbrains-mono-latin-400-normal-6-qcROiO.woff        27.49 kB
+docs/assets/jetbrains-mono-latin-500-normal-CJOVTJB7.woff        28.20 kB
+docs/assets/cormorant-garamond-latin-600-normal-2CBVLo0M.woff    31.30 kB
+docs/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff    31.37 kB
+docs/assets/cormorant-garamond-latin-600-italic-BcJbkSJ4.woff    33.02 kB
+docs/assets/cormorant-garamond-latin-500-italic-DhNIfkTX.woff    33.17 kB
+docs/assets/index-DSkyGxpq.css                                   18.30 kB Γöé gzip:   4.92 kB
+docs/assets/index-FX4JxvyD.js                                   672.88 kB Γöé gzip: 176.97 kB
+
+Γ£ô built in 987ms

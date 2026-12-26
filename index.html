@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#03050a" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%23060a12'/%3E%3Cpath d='M13.6 1.9 4.5 13.4h5.8L9.3 22.2l9.9-12.7h-6.3z' fill='none' stroke='%23bcd4ff' stroke-width='1.6'/%3E%3C/svg%3E" />
+    <title>FULGUR · 雷暴光学观测室</title>
+    <meta
+      name="description"
+      content="FULGUR：用 Three.js 实时模拟云地闪电。中点位移分形主干、先导与多次回击、HDR 辉光、瞬时主光、自动曝光与相机抖动。"
+    />
+  </head>
+  <body>
+    <div id="stage">
+      <canvas id="scene" aria-label="实时三维雷暴与分形闪电模拟"></canvas>
+
+      <div id="loader" aria-live="polite">
+        <div class="loader-inner">
+          <div class="loader-mark">FULGUR</div>
+          <div class="loader-bar"><i></i></div>
+          <p>正在生成雷暴通道</p>
+          <span>MIDPOINT DISPLACEMENT · 3D · HDR</span>
+        </div>
+      </div>
+
+      <div id="ui">
+        <header class="masthead">
+          <div class="brand">
+            <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M13.6 1.9 4.5 13.4h5.8L9.3 22.2l9.9-12.7h-6.3z" />
+            </svg>
+            <div class="brand-text">
+              <h1>FULGUR</h1>
+              <p><span>雷暴光学观测室</span><i>STORM OPTICS LAB</i></p>
+            </div>
+          </div>
+
+          <div class="conditions">
+            <div class="cond">
+              <span class="cond-k">云底高度</span>
+              <span class="cond-v">760 <small>m</small></span>
+            </div>
+            <div class="cond">
+              <span class="cond-k">阵风</span>
+              <span class="cond-v">14.2 <small>m/s</small></span>
+            </div>
+            <div class="cond">
+              <span class="cond-k">环境温度</span>
+              <span class="cond-v">11 <small>°C</small></span>
+            </div>
+            <div class="live-pill" title="实时程序化模拟">
+              <i class="dot"></i><span>LIVE SIM</span>
+            </div>
+            <button id="btnPanel" class="panel-toggle" type="button" aria-pressed="true" title="显示 / 隐藏遥测面板（H）">
+              <span></span><span></span><span></span><em>遥测</em>
+            </button>
+          </div>
+        </header>
+
+        <aside class="telemetry" id="telemetry" aria-label="放电遥测">
+          <div class="panel-head">
+            <span>放电遥测</span>
+            <i>DISCHARGE TELEMETRY</i>
+          </div>
+
+          <div class="phase-row">
+            <span id="tPhaseNo" class="phase-no">—</span>
+            <div class="phase-copy">
+              <strong id="tPhase">等待放电</strong>
+              <span id="tPhaseEn">STANDBY</span>
+            </div>
+            <div class="ev-badge">
+              <span>EXPOSURE</span>
+              <b id="tExposure">0.0 EV</b>
+            </div>
+          </div>
+
+          <div class="graph-shell">
+            <canvas id="pulseGraph" aria-label="回击亮度脉冲时间线"></canvas>
+            <div class="graph-axis">
+              <span>0</span><span>LEADER</span><span>RETURN STROKES</span><span>AFTERGLOW</span>
+            </div>
+          </div>
+
+          <div class="metric-grid">
+            <div><span>主干节点</span><b id="mNodes">—</b></div>
+            <div><span>分叉总数</span><b id="mBranches">—</b></div>
+            <div><span>回击次数</span><b id="mStrokes">—</b></div>
+            <div><span>中点位移</span><b>8 阶 · r 0.56</b></div>
+          </div>
+
+          <div class="legend">
+            <div>
+              <span class="swatch sw-leader"></span>
+              <p><b>先导 Leader</b>自云底逐级击穿空气，主干与分叉以暗蓝微光显形。</p>
+            </div>
+            <div>
+              <span class="swatch sw-return"></span>
+              <p><b>回击 Return Stroke</b>自地面沿同一电离通道向上回窜，亮度骤增。</p>
+            </div>
+            <div>
+              <span class="swatch sw-strokes"></span>
+              <p><b>多次回击</b>同一几何通道被反复点亮，形成快速脉冲闪烁。</p>
+            </div>
+          </div>
+        </aside>
+
+        <section class="event-hud phase-idle" id="eventHud" aria-live="polite">
+          <div class="hud-kicker">
+            <span class="tick"></span>
+            <span id="hudKicker">当前状态 · STANDBY</span>
+          </div>
+          <div class="hud-title">
+            <span id="hudTitle" class="serif">Standby</span>
+            <span id="hudSub" class="hud-cn">待机</span>
+          </div>
+          <p class="hud-desc" id="hudDesc">下一次自动放电正在酝酿。</p>
+          <div class="hud-pips" id="hudPips" aria-hidden="true"></div>
+        </section>
+
+        <footer class="console">
+          <div class="console-main">
+            <button id="btnTrigger" class="btn-trigger" type="button" aria-label="触发闪电（空格键）">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.6 1.9 4.5 13.4h5.8L9.3 22.2l9.9-12.7h-6.3z" /></svg>
+              <span>触发闪电</span>
+              <kbd>SPACE</kbd>
+            </button>
+            <div class="console-divider"></div>
+            <div class="segmented" role="group" aria-label="镜头视角">
+              <button class="seg-btn is-active" data-view="ridge" type="button">原野</button>
+              <button class="seg-btn" data-view="tele" type="button">长焦</button>
+              <button class="seg-btn" data-view="close" type="button">低机位</button>
+            </div>
+            <button id="btnAuto" class="btn-toggle is-on" type="button" aria-pressed="true">
+              <i class="ico-led"></i><span>自动巡演</span>
+            </button>
+            <button id="btnSlow" class="btn-toggle" type="button" aria-pressed="false" title="慢动作 0.16 倍速，观察先导与回击过程">
+              <span>慢放</span><small>0.16×</small>
+            </button>
+            <button id="btnSound" class="btn-toggle" type="button" aria-pressed="false" title="程序化雨声与雷声">
+              <span>雷声</span><small>OFF</small>
+            </button>
+          </div>
+          <div class="console-meta">
+            <span id="clockReadout">T+ 00:00.0</span>
+            <span class="meta-sep">/</span>
+            <span id="nextReadout">下一次放电 03.2s</span>
+            <span class="meta-sep hide-mobile">/</span>
+            <span class="hide-mobile">拖拽旋转视角 · 滚轮缩放</span>
+          </div>
+        </footer>
+      </div>
+
+      <div id="toast" class="toast" role="status"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

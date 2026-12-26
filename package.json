@@ -1,0 +1,26 @@
+{
+  "name": "lightning-storm-threejs",
+  "private": true,
+  "version": "1.0.0",
+  "description": "FULGUR - a real-time procedural Three.js study of cloud-to-ground lightning.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5186 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4186 --strictPort",
+    "shots": "node scripts/shots.mjs",
+    "shots:sheet": "python scripts/contact-sheet.py",
+    "test:lightning": "node scripts/test-lightning.mjs",
+    "test:interaction": "node scripts/interaction-test.mjs"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/manrope": "^5.3.2",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}
